@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarea 1 - Relación Creativa de</title>
+  <meta name="description" content="Reflexión sobre una conducta del BICB y su relación con la creatividad cotidiana." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #121a30;
+      --card: rgba(255,255,255,0.06);
+      --card-strong: rgba(255,255,255,0.1);
+      --text: #f4f7fb;
+      --muted: #bcc6d8;
+      --cyan: #5eead4;
+      --pink: #f472b6;
+      --yellow: #facc15;
+      --line: rgba(255,255,255,0.12);
+      --shadow: 0 24px 60px rgba(0,0,0,0.28);
+      --radius: 28px;
+      --max: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(94,234,212,0.14), transparent 28%),
+        radial-gradient(circle at top right, rgba(244,114,182,0.16), transparent 30%),
+        linear-gradient(180deg, #0a0f1d 0%, #0b1020 100%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(10px);
+      background: rgba(10,15,29,0.65);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topnav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .menu {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .menu a {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .menu a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 72px 0 98px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 120px;
+      background: linear-gradient(180deg, rgba(11,16,32,0) 0%, rgba(11,16,32,0.9) 100%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: end;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.05);
+      color: var(--muted);
+      border-radius: 999px;
+      font-size: 0.88rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .eyebrow {
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      font-size: 0.82rem;
+      margin: 0 0 12px;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      line-height: 0.98;
+      margin: 0;
+      max-width: 850px;
+    }
+
+    .hero p.lead {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 760px;
+      margin: 22px 0 0;
+    }
+
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-card h2 {
+      font-size: 0.9rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .hero-card p {
+      margin: 0;
+      font-size: 1.14rem;
+      line-height: 1.75;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .scroll-cue .arrow {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.05);
+      box-shadow: var(--shadow);
+      font-size: 1.1rem;
+      animation: bounce 1.8s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    .section {
+      padding: 52px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.7rem, 3vw, 2.8rem);
+      line-height: 1.08;
+    }
+
+    .section-head p {
+      margin: 0;
+      max-width: 560px;
+      color: var(--muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card strong.kicker,
+    .mini-kicker {
+      display: inline-block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 1.5rem;
+      line-height: 1.12;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .accent {
+      background:
+        linear-gradient(135deg, rgba(94,234,212,0.10), rgba(244,114,182,0.10)),
+        var(--card);
+    }
+
+    .wide-box {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      border-radius: 34px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .quote {
+      font-size: clamp(1.7rem, 3vw, 3rem);
+      line-height: 1.16;
+      margin: 10px 0 0;
+      font-weight: 800;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .steps {
+      display: grid;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--line);
+    }
+
+    .num {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: var(--text);
+      border: 1px solid rgba(94,234,212,0.35);
+      background: rgba(94,234,212,0.12);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .callout {
+      border-left: 4px solid var(--pink);
+      padding-left: 16px;
+      margin-top: 16px;
+      color: var(--muted);
+    }
+
+    .footer-card {
+      text-align: center;
+      padding: 42px 28px;
+      background:
+        radial-gradient(circle at top left, rgba(94,234,212,0.10), transparent 22%),
+        radial-gradient(circle at bottom right, rgba(244,114,182,0.12), transparent 24%),
+        rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      box-shadow: var(--shadow);
+    }
+
+    .footer-card p {
+      max-width: 760px;
+      margin: 16px auto 0;
+      color: var(--muted);
+    }
+
+    .small-note {
+      margin-top: 24px;
+      font-size: 0.95rem;
+      color: #d2daea;
+      background: rgba(250,204,21,0.08);
+      border: 1px solid rgba(250,204,21,0.2);
+      padding: 16px 18px;
+      border-radius: 18px;
+    }
+
+    @media (max-width: 950px) {
+      .hero-grid,
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .topnav .container {
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding-top: 52px;
+        padding-bottom: 88px;
+      }
+
+      .section {
+        padding: 36px 0;
+      }
+
+      .card,
+      .hero-card,
+      .wide-box,
+      .footer-card {
+        padding: 20px;
+      }
+
+      .menu {
+        gap: 10px 14px;
+      }
+
+      .scroll-cue {
+        bottom: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topnav">
+    <div class="container">
+      <div class="brand">Tarea 1</div>
+      <div class="menu">
+        <a href="#analisis">Análisis</a>
+        <a href="#curso">Curso</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#conclusion">Conclusión</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill">Tarea 1 - Resolución Creativa de Problemas</div>
+        <p class="eyebrow">Creatividad aplicada al liderazgo</p>
+        <h1>A veces crear también es ayudar a que otra persona avance mejor.</h1>
+        <p class="lead">
+          Para esta actividad se realizó una reflexión sobre una conducta del BICB que, a simple vista, no parece creativa. Sin embargo, al analizarla con más detalle, el acompañar a alguien y ajustar la forma de explicarle algo
+          para así ayudarle a mejorar también exige imaginación, flexibilidad y lectura fina de la situación. Por lo que, la conducta elegida fue:
+        </p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 32px;">
+        <img src="mentor.png" alt="Mentor" style="width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow); object-fit: cover;" />
+        <aside class="hero-card">
+          <h2>Conducta elegida</h2>
+          <p>
+            “Mentoreado a alguien para mejorar su desempeño”.
+          </p>
+        </aside>
+      </div>
+    </div>
+
+    <a class="scroll-cue" href="#analisis">
+      <span>Desliza para continuar</span>
+      <span class="arrow">↓</span>
+    </a>
+  </header>
+
+  <main>
+    <section id="analisis" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Análisis personal</p>
+            <h2>Las tres preguntas de la tarea</h2>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card accent">
+            <strong class="kicker">Pregunta 1</strong>
+            <h3>¿Qué lo hace creativo?</h3>
+            <p>
+              Lo creativo no está solo en “enseñar algo”, sino en encontrar la forma adecuada para que otra persona lo entienda,
+              lo incorpore y lo use mejor. Mentorear exige leer qué le está costando al otro, reformular, cambiar ejemplos,
+              ajustar el ritmo y probar caminos distintos, apareciendo ahí la creatividad: en diseñar una ayuda que no es estándar.
+            </p>
+          </article>
+
+          <article class="card">
+            <strong class="kicker">Pregunta 2</strong>
+            <h3>¿Por qué me sorprendió?</h3>
+            <p>
+              Me sorprendió porque antes asociaba creatividad con producir algo propio y visible: una idea, un texto, una obra. Sin embargo, esta conducta me hizo notar que también puede haber creatividad en procesos relacionales,
+              especialmente cuando alguien logra que otra persona mejore gracias a una forma distinta de acompañarla.
+            </p>
+          </article>
+
+          <article class="card">
+            <strong class="kicker">Pregunta 3</strong>
+            <h3>¿Tengo yo ese comportamiento?</h3>
+            <p>
+              Sí, dentro de mi experiencia académica me ha pasado que al ayudar a otra persona a ordenar una tarea o entender mejor un tema
+              cuando este se le es de dificultad, se necesita encontrar una forma distinta de abordarlo, por lo que he tenido que ajustar mi forma de explicar, usar otros ejemplos o cambiar la estrategia para que esa persona pueda avanzar mejor. Esa búsqueda de una forma más efectiva de acompañar también es un acto creativo, aunque no siempre se note desde fuera.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2">
+        <div class="wide-box">
+          <p class="eyebrow">Lo que cambió en mi mirada</p>
+          <h2 style="margin-top:0;">Antes pensaba la creatividad como algo más individual.</h2>
+          <p class="muted" style="margin-top:16px;">
+            Después de revisar esta conducta, entendí que esa idea era incompleta. Acompañar a alguien para que mejore
+            también exige observar, interpretar, reformular y tomar decisiones sobre cómo intervenir, mostrando así que el resultado no siempre es un producto visible, pero sí un cambio real en el desempeño de otra persona.
+          </p>
+
+          <div class="callout">
+            Crear no siempre es mostrar algo propio; a veces también es abrirle a otro un camino que antes no veía.
+          </div>
+        </div>
+
+        <div class="wide-box">
+          <p class="eyebrow">Proceso que veo en esta conducta</p>
+          <h2 style="margin-top:0;">Cómo aparece la creatividad al acompañar a alguien</h2>
+
+          <div class="steps">
+            <div class="step">
+              <div class="num">1</div>
+              <div>Detecto dónde está la dificultad real y no solo el error superficial.</div>
+            </div>
+            <div class="step">
+              <div class="num">2</div>
+              <div>Evito repetir una explicación estándar y busco otra forma de abordar el problema.</div>
+            </div>
+            <div class="step">
+              <div class="num">3</div>
+              <div>Ajusto ejemplos, lenguaje o estrategia según cómo responde la otra persona.</div>
+            </div>
+            <div class="step">
+              <div class="num">4</div>
+              <div>Cuando el otro mejora de verdad, se nota que hubo una intervención creativa y no solo corrección.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="curso" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Conexión con las clases</p>
+            <h2>Ideas del curso que dialogan con esta experiencia</h2>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card accent">
+            <strong class="kicker">Una idea importante</strong>
+            <h3>La creatividad no siempre trabaja en solitario</h3>
+            <p>
+              Esta actitud amplia la noción de creatividad, ya que demuestra que no toda acción creativa se manifiesta en algo hecho "por uno mismo". En ciertas ocasiones, la originalidad se da en la manera en que se orienta y organiza una experiencia, o cuando se produce una transformación beneficiosa en otra persona. No tan solo el resultado visible es valioso, sino también la calidad de la intervención.
+            </p>
+          </article>
+
+          <article class="card">
+            <strong class="kicker">Otra conexión</strong>
+            <h3>Salir de la respuesta automática</h3>
+            <p>
+              Mentorear adecuadamente supone dejar de lado la solución genérica. No todas las personas comprenden de la misma manera, no todas se estancan en lo mismo y no todas requieren el mismo tipo de retroalimentación. Esa salida del piloto automático tiene una gran parte de pensamiento creativo.
+            </p>
+          </article>
+
+          <article class="card">
+            <strong class="kicker">Lectura flexible</strong>
+            <h3>Entender personas también exige percepción creativa</h3>
+            <p>
+              En este caso, la flexibilidad no se aplica a un objeto sino a una situación humana. Hay que captar señales,
+              distinguir qué estrategia no está funcionando y reinterpretar el problema desde otro ángulo.
+              Sin esa lectura, el acompañamiento se vuelve rígido y pierde eficacia.
+            </p>
+          </article>
+
+          <article class="card accent">
+            <strong class="kicker">Escala cotidiana</strong>
+            <h3>Pequeño impacto, valor real</h3>
+            <p>
+              Esta conducta encaja con una creatividad de escala cotidiana: no busca fama ni grandes resultados públicos,
+              pero sí transforma algo concreto en la vida diaria. Su valor está en que mejora un desempeño real y produce cambio,
+              aunque ese cambio no sea espectacular desde fuera.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="habilidades" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Habilidades del pensamiento creativo</p>
+            <h2>Qué capacidades aparecen al acompañar a alguien</h2>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <strong class="mini-kicker">1</strong>
+            <h3>Percepción creativa</h3>
+            <p>
+              Permite detectar cuál es el obstáculo real de la otra persona y no quedarse solo con la parte más visible del problema.
+            </p>
+          </article>
+
+          <article class="card">
+            <strong class="mini-kicker">2</strong>
+            <h3>Posponer el juicio</h3>
+            <p>
+              Ayuda a no concluir demasiado rápido que el otro “no puede” o “no entiende”, y abre espacio para seguir explorando otras formas de apoyo.
+            </p>
+          </article>
+
+          <article class="card">
+            <strong class="mini-kicker">3</strong>
+            <h3>Asociación flexible</h3>
+            <p>
+              Hace posible conectar una dificultad con ejemplos, metáforas o estrategias distintas hasta encontrar una que sí funcione.
+            </p>
+          </article>
+
+          <article class="card">
+            <strong class="mini-kicker">4</strong>
+            <h3>Ser divergente</h3>
+            <p>
+              En vez de insistir siempre con la misma explicación, se generan varias alternativas y se prueba cuál abre mejor el aprendizaje.
+            </p>
+          </article>
+
+          <article class="card">
+            <strong class="mini-kicker">5</strong>
+            <h3>Imaginación</h3>
+            <p>
+              Hace falta imaginar qué tipo de intervención podría ayudar más al otro, incluso antes de tener la certeza de que va a funcionar.
+            </p>
+          </article>
+
+          <article class="card accent">
+            <strong class="mini-kicker">Síntesis</strong>
+            <h3>No es solo “dar consejos”</h3>
+            <p>
+              Esta conducta combina observación, ajuste, empatía cognitiva y búsqueda de alternativas. Por eso tiene un componente creativo claro, aunque no sea el más evidente.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2">
+        <div class="wide-box">
+          <p class="eyebrow">Otra idea importante del curso</p>
+          <h2 style="margin-top:0;">La creatividad también se entrena</h2>
+          <p class="muted" style="margin-top:16px;">
+            Esta conducta también dialoga con la idea de que la creatividad no es un rasgo fijo o misterioso.
+            Si una persona puede aprender a observar mejor, escuchar con más atención y ajustar sus estrategias,
+            entonces también puede desarrollar una forma más creativa de acompañar a otros.
+          </p>
+
+          <div class="tag-list">
+            <span class="tag">escuchar mejor</span>
+            <span class="tag">ajustar estrategias</span>
+            <span class="tag">leer dificultades</span>
+            <span class="tag">probar otras vías</span>
+          </div>
+        </div>
+
+        <div class="wide-box">
+          <p class="eyebrow">Por qué esta conducta importa</p>
+          <h2 style="margin-top:0;">No todo acto creativo termina en un producto visible</h2>
+          <p class="muted" style="margin-top:16px;">
+            Bajo mi experiencia, me parece valioso que el BICB incluya este tipo de comportamiento ya que la importancia de la creatividad en la enseñanza es enorme considerando que cada persona aprende de una forma distinta, por lo que el rol del mentor es fundamental para encontrar la manera de ayudar a cada uno a avanzar mejor. Además, esta conducta muestra que la creatividad está muy presente en la vida cotidiana.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="conclusion" class="section">
+      <div class="container">
+        <div class="footer-card">
+          <p class="eyebrow">Conclusión</p>
+          <div class="quote">
+            A veces crear no es destacar uno mismo, sino lograr que otra persona avance mejor.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
